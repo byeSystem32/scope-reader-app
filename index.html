@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scope Reader</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Scope Reader">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main id="view-scan" class="view active">
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <p class="hint" id="hint">
+        Record the text with your borescope app, then add the photos or video here.
+        Sweep slowly, and go over the text more than once.
+      </p>
+      <div class="status" id="status">Loading reader…</div>
+    </div>
+    <div class="progress" id="progress" hidden><div id="bar"></div></div>
+
+    <div class="actions">
+      <button id="btn-import" class="primary" disabled>Add photos or video</button>
+      <button id="btn-live" disabled>Live camera</button>
+      <button id="btn-stop" hidden>Stop</button>
+    </div>
+    <label class="camera-row" id="camera-row" hidden>
+      Camera
+      <select id="camera"></select>
+    </label>
+    <input id="file" type="file" accept="image/*,video/*" multiple hidden>
+
+    <canvas id="minimap" aria-label="Map of the scanned area"></canvas>
+    <p class="stats" id="stats"></p>
+
+    <div class="actions minor">
+      <button id="btn-rotate" disabled>Rotate text 90°</button>
+      <button id="btn-demo" disabled>Run demo</button>
+      <button id="btn-new" disabled>New scan</button>
+    </div>
+  </main>
+
+  <main id="view-text" class="view">
+    <article id="page" class="page"></article>
+    <figure id="picture" class="picture" hidden>
+      <img id="picture-img" alt="Stitched picture of the scanned page">
+      <figcaption id="picture-note"></figcaption>
+      <button id="btn-picture-share" hidden>Share picture</button>
+    </figure>
+    <button id="btn-picture" class="copy left">Page picture</button>
+    <button id="btn-copy" class="copy">Copy</button>
+  </main>
+
+  <main id="view-scope" class="view">
+    <p class="scope-state" id="scope-state">Plug the borescope into the iPhone, then tap Find the scope.</p>
+    <div class="actions">
+      <button id="btn-scope-find" class="primary">Find the scope</button>
+      <button id="btn-scope-copy" disabled>Copy report</button>
+    </div>
+    <div class="actions minor">
+      <button id="btn-scope-full">Check every port (slow)</button>
+      <button id="btn-scope-source">Use latest online version</button>
+      <button id="btn-scope-reload">Check for updates</button>
+    </div>
+    <p class="note" id="reader-version"></p>
+    <p class="note">
+      If iOS asks whether Scope Reader may find devices on your local network,
+      tap Allow, then tap Find the scope again.
+    </p>
+    <p class="note">
+      <strong>If the text is not being read well:</strong> scan for about twenty
+      seconds, then copy a reading report and send it. The version with pictures
+      includes one picture from the scope and the image the text recogniser was
+      given. It is long, so use the plain one if it will not paste.
+    </p>
+    <div class="actions minor">
+      <button id="btn-read-report">Copy reading report</button>
+      <button id="btn-read-pictures">Copy with pictures</button>
+    </div>
+    <p class="note">
+      <strong>Best of all, record the scope:</strong> this saves ten seconds of
+      the scope's pictures exactly as they arrive, then opens the share sheet
+      so you can send the file (Mail, Files, a cloud drive). Sweep across the
+      text the way you normally do while it records.
+    </p>
+    <div class="actions minor">
+      <button id="btn-scope-record">Record 10 seconds</button>
+      <button id="btn-scope-reshare" hidden>Share recording again</button>
+    </div>
+    <pre class="log" id="scope-log"></pre>
+  </main>
+
+  <nav class="tabs">
+    <button data-view="scan" class="active">Scan</button>
+    <button data-view="text">Text</button>
+    <button data-view="scope" id="tab-scope" hidden>Scope</button>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
